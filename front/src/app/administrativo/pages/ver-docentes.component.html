@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <h2>Lista de Docentes</h2>
+
+  <div *ngIf="cargando">Cargando docentes...</div>
+
+  <table *ngIf="!cargando && docentes.length > 0" class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Número Documento</th>
+        <th>Correo </th>
+        <th>Imagen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let d of docentes">
+        <td>{{ d.primerNombre }} {{ d.segundoNombre }} {{ d.primerApellido }} {{ d.segundoApellido }}</td>
+        <td>{{ d.numeroDocumento }}</td>
+        <td>{{ d.correo }}</td>
+        <td *ngIf="d.imagen">{{ d.imagen }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!cargando && docentes.length === 0" class="alert alert-warning">
+    No hay docentes registrados.
+  </div>
+</div>

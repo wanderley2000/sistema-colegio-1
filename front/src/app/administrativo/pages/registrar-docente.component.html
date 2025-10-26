@@ -1,0 +1,182 @@
+<div class="form-container">
+  <h2>Registrar Docente</h2>
+
+  <form (ngSubmit)="registrar()" #form="ngForm">
+    <div class="form-row">
+      <label>Primer Nombre</label>
+      <input
+        type="text"
+        [(ngModel)]="docente.primerNombre"
+        name="primerNombre"
+        required
+      />
+    </div>
+
+    <div class="form-row">
+      <label>Segundo Nombre</label>
+      <input
+        type="text"
+        [(ngModel)]="docente.segundoNombre"
+        name="segundoNombre"
+      />
+    </div>
+
+    <div class="form-row">
+      <label>Primer Apellido</label>
+      <input
+        type="text"
+        [(ngModel)]="docente.primerApellido"
+        name="primerApellido"
+        required
+      />
+    </div>
+
+    <div class="form-row">
+      <label>Segundo Apellido</label>
+      <input
+        type="text"
+        [(ngModel)]="docente.segundoApellido"
+        name="segundoApellido"
+      />
+    </div>
+
+    <div class="form-row">
+      <label>Tipo de Documento</label>
+      <select [(ngModel)]="docente.tipoDocumento" name="tipoDocumento" required>
+        <option value="">Seleccione...</option>
+        <option value="CC">CC</option>
+        <option value="CE">CE</option>
+        <option value="PPT">PPT</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Número de Documento</label>
+      <input
+        type="text"
+        [(ngModel)]="docente.numeroDocumento"
+        name="numeroDocumento"
+        required
+      />
+    </div>
+
+    <div class="form-row">
+      <label>Fecha de Nacimiento</label>
+      <input
+        type="date"
+        [(ngModel)]="docente.fechaNacimiento"
+        name="fechaNacimiento"
+        required
+      />
+    </div>
+
+    <div class="form-row">
+      <label>Tipo de Sangre</label>
+      <select [(ngModel)]="docente.tipoSangre" name="tipoSangre" required>
+        <option value="">Seleccione...</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Dirección</label>
+      <input type="text" [(ngModel)]="docente.direccion" name="direccion" />
+    </div>
+
+    <div class="form-row">
+      <label>Correo Electrónico</label>
+      <input type="email" [(ngModel)]="docente.correo" name="correo" />
+    </div>
+
+    <div class="form-row">
+      <label>Número de celular</label>
+      <input type="number" [(ngModel)]="docente.celular" name="celular" />
+    </div>
+
+    <div class="form-row">
+      <label>Persona de contacto</label>
+      <input type="text" [(ngModel)]="docente.contacto2" name="contacto2" />
+    </div>
+
+    <div class="form-row">
+      <label>Número de celular contacto</label>
+      <input type="number" [(ngModel)]="docente.celularContacto2" name="celularContacto2" />
+    </div>
+
+    <div class="form-row">
+      <label>EPS</label>
+      <input type="text" [(ngModel)]="docente.eps" name="eps" />
+    </div>
+
+    <div class="form-row">
+      <label>Fondo de Pensiones</label>
+      <select [(ngModel)]="docente.fondoPension" name="fondoPension" required>
+        <option value="">Seleccione...</option>
+        <option value="Colpensiones">Colpensiones</option>
+        <option value="Porvenir">Porvenir</option>
+        <option value="Protección">Protección</option>
+        <option value="Colfondos">Colfondos</option>
+        <option value="n/a">N/A</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Fondo de Cesantías</label>
+      <select [(ngModel)]="docente.fondoCesantias" name="fondoCesantias" required>
+        <option value="">Seleccione...</option>
+        <option value="Colpensiones">Fondo Nacional Del Ahorro (FNA)</option>
+        <option value="Porvenir">Porvenir</option>
+        <option value="Protección">Protección</option>
+        <option value="Colfondos">Colfondos</option>
+        <option value="n/a">N/A</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Atención Riesgos Profesionales (ARL)</label>
+      <select [(ngModel)]="docente.arl" name="arl" required>
+        <option value="">Seleccione...</option>
+        <option value="Sura">ARL SURA</option>
+        <option value="Colpatria"> ARL Axa Colpatria</option>
+        <option value="Colmena">ARL Colmena</option>
+        <option value="n/a">N/A</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Caja de Compensación</label>
+      <input type="text" [(ngModel)]="docente.ccf" name="ccf" />
+    </div>
+
+    <div class="form-row">
+      <label>Tipo de Contrato</label>
+      <select [(ngModel)]="docente.tipoContrato" name="tipoContrato" required>
+        <option value="">Seleccione...</option>
+        <option value="Fijo">Fijo</option>
+        <option value="Prestación de Servicios">Prestación de Servicios</option>
+        <option value="Por horas">Por horas</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Horas Trabajadas</label>
+      <input type="number" [(ngModel)]="docente.cantHoras" name="cantHoras" />
+    </div>
+
+    <div class="form-row">
+      <label>Foto del docente</label>
+      <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+    </div>
+
+    <button type="submit" [disabled]="cargando">Registrar</button>
+  </form>
+
+  <p class="mensaje">{{ mensaje }}</p>
+</div>

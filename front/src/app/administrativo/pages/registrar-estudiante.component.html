@@ -1,0 +1,116 @@
+<div class="form-container">
+  <h2>Registrar Estudiante</h2>
+
+  <form (ngSubmit)="registrar()" #form="ngForm">
+    <div class="form-row">
+      <label>Primer Nombre</label>
+      <input type="text" [(ngModel)]="estudiante.primerNombre" name="primerNombre" required />
+    </div>
+
+    <div class="form-row">
+      <label>Segundo Nombre</label>
+      <input type="text" [(ngModel)]="estudiante.segundoNombre" name="segundoNombre" />
+    </div>
+
+    <div class="form-row">
+      <label>Primer Apellido</label>
+      <input type="text" [(ngModel)]="estudiante.primerApellido" name="primerApellido" required />
+    </div>
+
+    <div class="form-row">
+      <label>Segundo Apellido</label>
+      <input type="text" [(ngModel)]="estudiante.segundoApellido" name="segundoApellido" />
+    </div>
+
+    <div class="form-row">
+      <label>Tipo de Documento</label>
+      <select [(ngModel)]="estudiante.tipoDocumento" name="tipoDocumento" required>
+        <option value="">Seleccione...</option>
+        <option value="NP">NP</option>
+        <option value="RC">RC</option>
+        <option value="TI">TI</option>
+        <option value="CC">CC</option>
+        <option value="CE">CE</option>
+        <option value="PPT">PPT</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Número de Documento</label>
+      <input type="text" [(ngModel)]="estudiante.numeroDocumento" name="numeroDocumento" required />
+    </div>
+
+    <div class="form-row">
+      <label>Fecha de Nacimiento</label>
+      <input type="date" [(ngModel)]="estudiante.fechaNacimiento" name="fechaNacimiento" required />
+    </div>
+
+    <div class="form-row">
+      <label>EPS</label>
+      <input type="text" [(ngModel)]="estudiante.eps" name="eps" />
+    </div>
+
+    <div class="form-row">
+      <label>Tipo de Sangre</label>
+      <select [(ngModel)]="estudiante.tipoSangre" name="tipoSangre" required>
+        <option value="">Seleccione...</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Grado que cursa</label>
+      <select [(ngModel)]="estudiante.grado" name="grado" required>
+        <option value="">Seleccione...</option>
+        <option value="preescolar">Preescolar</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Dirección</label>
+      <input type="text" [(ngModel)]="estudiante.direccion" name="direccion" />
+    </div>
+
+    <div class="form-row">
+      <label>Correo Electrónico</label>
+      <input type="email" [(ngModel)]="estudiante.correo" name="correo" />
+    </div>
+
+    <div class="form-row">
+      <label>Foto del Estudiante</label>
+      <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+    </div>
+
+    <div class="form-row">
+      <label>Nombre del Acudiente</label>
+      <input type="text" [(ngModel)]="estudiante.acudiente" name="acudiente" />
+    </div>
+
+    <div class="form-row">
+      <label>Celular del Acudiente</label>
+      <input type="text" [(ngModel)]="estudiante.celularAcudiente" name="celularAcudiente" />
+    </div>
+
+    <button type="submit" [disabled]="cargando">Registrar</button>
+  </form>
+
+  <p class="mensaje">{{ mensaje }}</p>
+</div>
