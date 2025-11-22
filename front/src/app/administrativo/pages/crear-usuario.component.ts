@@ -11,7 +11,7 @@ import { UsuariosService } from '../../services/usuarios.service';
 })
 export class CrearUsuarioComponent {
   nombre = '';
-  correo = '';
+  email = '';
   password = '';
   rol = 'administrativo';
   mensaje = '';
@@ -21,21 +21,21 @@ export class CrearUsuarioComponent {
   constructor(private usuariosService: UsuariosService) {}
 
   crearUsuario() {
-    if (!this.nombre || !this.correo || !this.password || !this.rol) {
+    if (!this.nombre || !this.email || !this.password || !this.rol) {
       this.mensaje = 'Todos los campos son obligatorios';
       return;
     }
 
     this.usuariosService.crearUsuario({
       nombre: this.nombre,
-      correo: this.correo,
+      email: this.email,
       password: this.password,
       rol: this.rol
     }).subscribe({
       next: res => {
         this.mensaje = 'Usuario creado correctamente';
         this.nombre = '';
-        this.correo = '';
+        this.email = '';
         this.password = '';
         this.rol = 'administrativo';
       },

@@ -8,20 +8,26 @@
       <tr>
         <th>Nombre</th>
         <th>Número Documento</th>
-        <th>Correo </th>
-        <th>Imagen</th>
+        <th>Correo</th>
+        <th>Foto</th>
+        <th>Opciones</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let d of docentes">
-        <td>{{ d.primerNombre }} {{ d.segundoNombre }} {{ d.primerApellido }} {{ d.segundoApellido }}</td>
+        <td>
+          {{ d.primerNombre }} {{ d.segundoNombre }} {{ d.primerApellido }}
+          {{ d.segundoApellido }}
+        </td>
         <td>{{ d.numeroDocumento }}</td>
         <td>{{ d.correo }}</td>
         <td *ngIf="d.imagen">{{ d.imagen }}</td>
+        <td type="button" >//(click)="alert">
+      Generar reporte
+    </td>
       </tr>
     </tbody>
   </table>
-
   <div *ngIf="!cargando && docentes.length === 0" class="alert alert-warning">
     No hay docentes registrados.
   </div>

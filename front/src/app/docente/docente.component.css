@@ -1,0 +1,129 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+.logo-img {
+  height: 80px;
+  cursor: pointer;
+}
+
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  background-color: #f5f6fa;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #0400f5;
+  color: #ecf0f1;
+  transition: width 0.3s;
+  overflow-y: auto;
+  position: fixed;
+  height: 100%;
+}
+
+.sidebar.hide {
+  width: 70px;
+}
+
+.sidebar .logo {
+  text-align: center;
+  padding: 1rem 0;
+  background-color: #00063b;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin-top: 20px;
+}
+
+.sidebar ul li {
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.sidebar ul li:hover {
+  background-color: #0069d1;
+}
+
+.sidebar ul li.active {
+  background-color: #0080ff;
+}
+
+.sidebar ul li i {
+  margin-right: 10px;
+}
+
+/* Main content */
+.main-content {
+  margin-left: 250px;
+  padding: 20px;
+  flex-grow: 1;
+  transition: margin-left 0.3s;
+}
+
+.main-content.expanded {
+  margin-left: 70px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  padding: 15px 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.toggle-btn {
+  font-size: 22px;
+  cursor: pointer;
+  color: #2c3e50;
+}
+
+.content {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  min-height: 70vh;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+button {
+  background-color: #2600ff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+  background-color: #0099ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.menu-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  vertical-align: middle;
+}

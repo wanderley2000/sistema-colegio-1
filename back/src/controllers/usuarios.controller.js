@@ -3,9 +3,9 @@ const bcrypt = require('bcryptjs');
 
 const registrarUsuario = async (req, res) => {
   try {
-    const { nombre, correo, password, rol } = req.body;
+    const { nombre, email, password, rol } = req.body;
 
-    if (!nombre || !correo || !password || !rol) {
+    if (!nombre || !email || !password || !rol) {
       return res.status(400).json({ message: 'Todos los campos son obligatorios' });
     }
 
@@ -15,7 +15,7 @@ const registrarUsuario = async (req, res) => {
     // Guardar en Firestore usando Admin SDK
     const docRef = await db.collection('usuarios').add({
       nombre,
-      correo,
+      email,
       password: hashedPassword,
       rol
     });

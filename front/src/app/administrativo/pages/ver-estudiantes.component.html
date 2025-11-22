@@ -10,6 +10,7 @@
         <th>Número Documento</th>
         <th>Correo </th>
         <th>Grado que cursa</th>
+        <th>Opciones</th>
       </tr>
     </thead>
     <tbody>
@@ -18,7 +19,6 @@
         <td>{{ e.numeroDocumento }}</td>
         <td>{{ e.correo }}</td>
         <td>{{ e.grado }}</td>
-        <td *ngIf="e.imagen">{{ e.imagen }}</td>
       </tr>
     </tbody>
   </table>

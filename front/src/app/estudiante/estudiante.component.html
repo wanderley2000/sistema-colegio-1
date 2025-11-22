@@ -1,0 +1,46 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <nav class="sidebar" [class.hide]="sidebarHidden">
+    <div class="logo">
+      <a href="/administrativo">
+        <img
+          src="https://png.pngtree.com/png-clipart/20211009/original/pngtree-school-logo-shield-png-image_6844986.png"
+          alt="Logo IE"
+          class="logo-img"
+        />
+      </a>
+    </div>
+
+    <ul>
+      <li routerLink="view-estudiante" routerLinkActive="active">
+        <img src="/assets/newuser.png" alt="" class="menu-icon" />
+        <span class="menu-text">Mi Perfil</span>
+      </li>
+            <li routerLink="view-estudiante" routerLinkActive="active">
+        <img src="/assets/newuser.png" alt="" class="menu-icon" />
+        <span class="menu-text">Consultar Notas</span>
+      </li>
+            <li routerLink="view-estudiante" routerLinkActive="active">
+        <img src="/assets/newuser.png" alt="" class="menu-icon" />
+        <span class="menu-text">Bitacora</span>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="main-content" [class.expanded]="sidebarHidden">
+    <header>
+      <div class="left-header">
+        <span class="toggle-btn" (click)="toggleSidebar()">☰</span>
+        <h1>Módulo del estudiante</h1>
+      </div>
+      <div class="right-header">
+        <button class="btn btn-primary" type="button" (click)="cerrarSesion()">
+          Cerrar sesión
+        </button>
+      </div>
+    </header>
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </section>
+</div>

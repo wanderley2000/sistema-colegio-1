@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 interface Usuario {
   nombre: string;
-  correo: string;
+  email: string;
   password: string;
   rol: string;
 }

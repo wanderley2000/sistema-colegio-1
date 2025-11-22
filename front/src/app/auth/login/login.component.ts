@@ -1,45 +1,50 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule, CommonModule],
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+  styleUrls: ['./login.component.css'],
+  imports: [CommonModule, FormsModule], // <-- IMPORTANTE
 })
 export class LoginComponent {
-  email: string = '';
-  password: string = '';
-  errorMessage: string = '';
+  email = '';
+  password = '';
+  errorMessage: string | null = null;
 
-  constructor(private authService: AuthService, private router: Router) {}
-
-login() {
-  this.errorMessage = '';
-  if (!this.email || !this.password) {
-    this.errorMessage = 'Ingrese correo y contraseña';
-    return;
+  constructor(private authService: AuthService, private router: Router) {
+    console.log('LoginComponent initializado');
   }
 
-  this.authService.login(this.email, this.password).subscribe({
-    next: (res) => {
-      this.authService.saveToken(res.token);
-      this.authService.saveRol(res.rol);
-      localStorage.setItem('nombre', res.nombre);
+  login() {
+    console.log('Intentando iniciar sesión...');
 
-      if (res.rol === 'administrativo') {
-        this.router.navigate(['/administrativo']);
-      } else {
-        this.router.navigate(['/']);
-      }
-    },
-    error: (err) => {
-      this.errorMessage = err.error?.message || 'Error al iniciar sesión';
-    }
+    this.authService.login(this.email, this.password).subscribe({
+      next: (response) => {
+        console.log('Respuesta recibida:', response);
+
+        this.authService.saveToken(response.token);
+        this.authService.saveRol(response.rol);
+        localStorage.setItem('nombre', response.nombre);
+
+        if (response.rol === 'estudiante') {
+          this.router.navigate(['/estudiante']);
+        } else if (response.rol === 'administrativo') {
+          this.router.navigate(['/administrativo']);
+        } else if (response.rol === 'docente') {
+          this.router.navigate(['/docente']);}
+        else {
+          this.errorMessage = 'Rol no autorizado';
+        }
+      },
+      error: (err) => {
+        console.error('Error al iniciar sesión:', err);
+        this.errorMessage = 'Correo o contraseña incorrecta';
+      },
     });
   }
 }
